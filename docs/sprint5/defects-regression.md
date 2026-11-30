@@ -1,0 +1,107 @@
+# Регресійні дефекти та верифікація виправлень (Спринт 5)
+ 
+**Команда:** Група B (ФБ-44) · **Інженер з тестування:** Барановський Б. · **Рецензент:** Мулявка Я.
+**Об'єкт:** модуль `shopline-module` v2 (2.0.0) · **Дата верифікації:** 30.11.2026
+**Докази:** [`surefire-v1/`](./surefire-v1/) (прогін 21.11.2026), [`surefire-v2/`](./surefire-v2/) (прогін 30.11.2026), [`regression-log.xlsx`](./regression-log.xlsx)
+ 
+---
+ 
+## 1. Новий регресійний дефект v2
+ 
+Тест `DiscountCalculatorTest.shippingFeeCalculation` **проходив на v1 і падає на v2**. Розробники зачепили `DiscountCalculator.shippingFee`, хоча дефект у ньому не заявлявся.
+ 
+### [BUG-MOD-008] Регресія v2: безкоштовна доставка не діє при сумі рівно 1500.00 грн
+ 
+**Severity:** Major
+**Priority:** P2
+**Linked Test:** `DiscountCalculatorTest.shippingFeeCalculation` (рядок 52; v1 — Passed, v2 — Failed)
+**Linked Requirement:** BL-60
+**Labels:** `module`, `regression`, `sprint:5`, `severity:major`, `priority:P2`, `status:new`
+ 
+#### Description
+У v2 змінено оператор порівняння в `DiscountCalculator.shippingFee` з `>=` на `>`. За BL-60 доставка безкоштовна, якщо сума після знижок **не менша за 1500.00 грн (включно)**. Замовлення рівно на 1500.00 грн тепер отримує платну доставку 120.00 грн. Це фінансова помилка в розрахунку для клієнта; клієнт переплачує 120.00 грн на межовій сумі, тому Major. Обхідного шляху немає, але блокування роботи модуля немає, тому P2.
+У тому самому коміті v2 у `volumeDiscount` оператор `>` замінено на `>=` (виправлення BUG-MOD-002, #14); у `shippingFee` зміну зроблено в протилежний бік. Причину правки розробники не повідомили.
+ 
+#### Steps to reproduce
+1. Клонувати репозиторій, перейти в корінь проєкту (JDK 17, Maven 3.9+).
+2. Виконати: `mvn -q -B test -Dtest=DiscountCalculatorTest#shippingFeeCalculation`.
+3. Переглянути звіт: `target/surefire-reports/ua.kpi.tzyapz.shopline.DiscountCalculatorTest.txt`.
+Еквівалент у коді: `new DiscountCalculator().shippingFee(new BigDecimal("1500.00"))`.
+ 
+#### Actual result
+`expected: <0.00> but was: <120.00>` — «Від 1500 грн доставка безкоштовна» (`DiscountCalculatorTest.java:52`). Для 1499.99 результат 120.00 коректний.
+ 
+#### Expected result
+`0.00` для суми 1500.00 грн і більше (BL-60: «не менша за 1500.00 грн (включно)»).
+ 
+#### Результат того самого тесту на v1
+**Passed** (`surefire-v1/ua.kpi.tzyapz.shopline.DiscountCalculatorTest.txt`: у v1 падіння лише `volumeDiscountTenPercentExactBoundary` і `volumeDiscountRoundsHalfUp`; `shippingFeeCalculation` не в списку).
+ 
+#### Environment
+- Модуль: `shopline-module` 2.0.0 (v2); JDK 17, Maven 3.9, JUnit 5.10.2, Surefire 3.2.5, Linux Mint
+- Місце в коді: `src/main/java/ua/kpi/tzyapz/shopline/DiscountCalculator.java`, рядок 60: `compareTo(FREE_SHIPPING_FROM) > 0`
+#### Attachments
+`surefire-v2/ua.kpi.tzyapz.shopline.DiscountCalculatorTest.txt`, `surefire-v1/ua.kpi.tzyapz.shopline.DiscountCalculatorTest.txt`
+ 
+**Статус:** New · **Issue:** створити в GitHub (текст вище), номер вписати: `#__`
+ 
+---
+ 
+## 2. Верифікація дефектів модуля v1 (Issues #13–#19)
+ 
+Статус змінено після реального повторного виконання тестів на v2 (`mvn -q -B test`, 30.11.2026), а не за словом розробників. Порівняння — по кожному тесту.
+ 
+| Bug ID | Issue | Вимога | Severity | Тест (v1 → v2) | Статус до | Статус після | Підстава |
+|---|---|---|---|---|---|---|---|
+| BUG-MOD-001 | #13 | BL-50 | Major | `volumeDiscountRoundsHalfUp`: Failed → **Failed** | Fixed | **Reopened** | `volumeDiscount` досі `RoundingMode.DOWN`; expected 116.67, was 116.66 |
+| BUG-MOD-002 | #14 | BL-50 | Major | `volumeDiscountTenPercentExactBoundary`: Failed → Passed | Fixed | **Verified → Closed** | 5000.00 грн → 10 % |
+| BUG-MOD-003 | #15 | BL-70 | Major | `promoCodeValidOnExpirationDay`: Failed → **Failed** | Fixed | **Reopened** | умова `!today.isBefore(expiresOn)` без змін; expected true, was false |
+| BUG-MOD-004 | #16 | BL-70, BL-80 | Critical | `applyUsedSingleUsePromoCodeThrowsException`, `usedSingleUsePromoCodeWithFutureDateReturnsInvalid`: Failed → Passed (обидва) | Fixed | **Verified → Closed** | додано перевірку `singleUse && used` |
+| BUG-MOD-005 | #17 | BL-10 | Minor | `addQuantityAbove99ThrowsException`: Failed → Passed | Fixed | **Verified → Closed** | `MAX_QTY` = 99 |
+| BUG-MOD-006 | #18 | BL-20 | Major | `addSameSkuTwiceIncreasesQuantityOfExistingLine`: Failed → Passed | Fixed | **Verified → Closed** | кількості підсумовуються, ліміт 99 на суму |
+| BUG-MOD-007 | #19 | BL-10 | Minor | `addItemWithBlankOrNullNameThrowsException`: Failed → **Failed** | Fixed | **Reopened** | перевірки `name` у `Cart.addItem` немає; виняток не кидається |
+| **BUG-MOD-008** | `#__` | BL-60 | Major | `shippingFeeCalculation`: **Passed → Failed** | — | **New** (регресія) | див. розділ 1 |
+ 
+**Підсумок:** Closed — 4 (#14, #16, #17, #18); Reopened — 3 (#13, #15, #19); New (регресійний) — 1 (BUG-MOD-008). Відкритих після регресії: Reopened 3 + New 1 = **4**; було відкритих на v1: 7.
+ 
+> Пастка з підсумків Surefire: падінь було 8 (v1) і стало 4 (v2). Але список зміни такий: 5 прогонів Failed → Passed, 3 прогони Failed → Failed, 1 прогін Passed → Failed. Тому 4 падіння v2 — це 3 невиправлені дефекти + 1 новий, а не «половина проблем зникла».
+ 
+### Тексти коментарів для Issues (вставити як є)
+ 
+Формат: статус змінює лише власник ролі «Інженер» після перевірки; затверджує Керівник (Мулявка Я.).
+ 
+**#13 — Reopened.** `Інженер: Барановський Б., 30.11.2026 — повторно, v2 (2.0.0). Кроки: mvn -q -B test -Dtest=DiscountCalculatorTest#volumeDiscountRoundsHalfUp. Фактичний результат: expected <116.67> but was <116.66> (DiscountCalculatorTest.java:45); в DiscountCalculator.volumeDiscount досі RoundingMode.DOWN. Статус: Fixed → Reopened.`
+ 
+**#14 — Closed (verified).** `Інженер: Барановський Б., 30.11.2026 — повторно, v2. Кроки: mvn -q -B test -Dtest=DiscountCalculatorTest#volumeDiscountTenPercentExactBoundary. Результат: Passed (для 5000.00 грн знижка 10 %). Статус: Fixed → Verified → Closed. Окремо: у v2 виявлено регресію в shippingFee — див. BUG-MOD-008.`
+ 
+**#15 — Reopened.** `Інженер: Барановський Б., 30.11.2026 — повторно, v2. Кроки: mvn -q -B test -Dtest=PromoCodeValidatorTest#promoCodeValidOnExpirationDay. Фактичний результат: expected <true> but was <false> (PromoCodeValidatorTest.java:87) — умова !today.isBefore(expiresOn) без змін. Статус: Fixed → Reopened.`
+ 
+**#16 — Closed (verified).** `Інженер: Барановський Б., 30.11.2026 — повторно, v2. Тести applyUsedSingleUsePromoCodeThrowsException і usedSingleUsePromoCodeWithFutureDateReturnsInvalid: Passed обидва. Статус: Fixed → Verified → Closed.`
+ 
+**#17 — Closed (verified).** `Інженер: Барановський Б., 30.11.2026 — повторно, v2. Тест addQuantityAbove99ThrowsException: Passed (MAX_QTY = 99). Статус: Fixed → Verified → Closed.`
+ 
+**#18 — Closed (verified).** `Інженер: Барановський Б., 30.11.2026 — повторно, v2. Тест addSameSkuTwiceIncreasesQuantityOfExistingLine: Passed (2 + 3 = 5, підсумок 500.00). Статус: Fixed → Verified → Closed.`
+ 
+**#19 — Reopened.** `Інженер: Барановський Б., 30.11.2026 — повторно, v2. Тест addItemWithBlankOrNullNameThrowsException: Failed, виняток IllegalArgumentException не кинуто ні для null, ні для "   " (CartTest.java:179). Cart.addItem не перевіряє name. Статус: Fixed → Reopened.`
+ 
+---
+ 
+## 3. Повторна перевірка відкритих дефектів demo (Issues #2–#11)
+ 
+Правило спринта 5: відкриті дефекти demo, які ніхто не заявляв як виправлені, після повторної перевірки лишаються **Open** з коментарем «підтверджено на v2, <дата>»; якщо demo оновився і дефект зник — Closed (not reproducible) із зазначенням причини.
+ 
+| Bug ID | Issue | Кейс | Вимога | Результат повторної перевірки | Статус після | Дата |
+|---|---|---|---|---|---|---|
+| BUG-001 | #2 | TC-004 | F-10 | _заповнити_ | | |
+| BUG-002 | #3 | TC-037 | F-140 | _заповнити_ | | |
+| BUG-003 | #4 | TC-005 | F-20 | _заповнити_ | | |
+| BUG-004 | #5 | TC-027 | GUI-30 | _заповнити_ | | |
+| BUG-005 | #6 | TC-022 | S-20 | _заповнити_ | | |
+| BUG-006 | #7 | TC-033 | F-110 | _заповнити_ | | |
+| BUG-007 | #8 | — | GUI-10 | _заповнити_ | | |
+| BUG-008 | #9 | — | F-50 | _заповнити_ | | |
+| BUG-009 | #10 | TC-007 | F-30 | _заповнити_ | | |
+| BUG-010 | #11 | — | F-130 | _заповнити_ | | |
+ 
+Кроки відтворення беруться з відповідного Issue. Результат кожного кейсу заноситься в `regression-log.xlsx` (колонки F–H).
+ 
