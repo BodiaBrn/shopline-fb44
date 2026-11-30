@@ -1,0 +1,78 @@
+## 5. Дефекти
+
+**Автор:** Костюк Вадим, скрам-майстер / рецензент (Спринт 5), група B (ФБ-44).  
+**Джерела:** [GitHub Issues](https://github.com/BodiaBrn/shopline-fb44/issues), [`defects-regression.md`](./defects-regression.md), [`regression-log.xlsx`](./regression-log.xlsx), [`docs/sprint3/README.md`](../sprint3/README.md), [`docs/sprint4/surefire-summary.md`](../sprint4/surefire-summary.md).
+
+### 5.1. Динаміка дефектів за Спринти 3–5
+
+За весь цикл тестування продукту «ШопЛайн» зареєстровано **20 дефектів**:
+* **Спринт 3 (demo-застосунок, `v1`):** **10** дефектів (`BUG-001`–`BUG-010`, Issues `#2`–`#11`), з них 7 виявлено за тест-кейсами і 3 — під час дослідницького тестування.
+* **Спринт 4 (модуль бізнес-логіки `shopline-module`, `v1`):** **7** дефектів (`BUG-MOD-001`–`BUG-MOD-007`, Issues `#13`–`#19`).
+* **Спринт 5 (регресійні дефекти на версії `v2`):** **3** нові дефекти — **1** у модулі бізнес-логіки (`BUG-MOD-008`) та **2** у demo-застосунку (`BUG-011`, `BUG-012`).
+
+**Результат верифікації на версії `v2` (станом на 30.11.2026):**
+* **Модуль бізнес-логіки (`#13`–`#19` + регресія):** із 7 дефектів `v1` виправлення підтверджено для **4** (`Closed (verified)`: `#14`, `#16`, `#17`, `#18`), не підтверджено для **3** (`Reopened`: `#13`, `#15`, `#19`) та виявлено **1** нову регресію (`BUG-MOD-008`). Підсумок по модулю: було **7** відкритих дефектів на `v1`, стало **4** відкритих на `v2`.
+* **Demo-застосунок (`#2`–`#11` + регресії):** **1** дефект зник після оновлення постачальником (`BUG-005`, `#6` → `Closed (not reproducible)`), **5** підтверджено як `Open` (`BUG-001`–`BUG-004`, `BUG-006`), **1** потребує скріншота підтвердження після відправки форми (`BUG-009`, `#10`), **3** дослідницькі дефекти (`BUG-007`, `BUG-008`, `BUG-010`) очікують повторної перевірки на `v2`, та виявлено **2** нові регресії (`BUG-011`, `BUG-012`).
+
+---
+
+### 5.2. Зведена таблиця трекера дефектів
+
+| Bug ID | Issue | Джерело (спринт / тест) | Вимога SRS | Severity | Priority | Статус до v2 | Статус після регресії v2 |
+|---|---|---|---|---|---|---|---|
+| BUG-001 | [`#2`](https://github.com/BodiaBrn/shopline-fb44/issues/2) | Demo (С3, `TC-004`) | F-10, GUI-50 | Major | P1 | Open | **Open** (підтверджено 30.11) |
+| BUG-002 | [`#3`](https://github.com/BodiaBrn/shopline-fb44/issues/3) | Demo (С3, `TC-037`) | F-140 | Major | P2 | Open | **Open** (підтверджено 30.11) |
+| BUG-003 | [`#4`](https://github.com/BodiaBrn/shopline-fb44/issues/4) | Demo (С3, `TC-005`) | F-20 | Minor | P3 | Open | **Open** (підтверджено 30.11) |
+| BUG-004 | [`#5`](https://github.com/BodiaBrn/shopline-fb44/issues/5) | Demo (С3, `TC-027`) | GUI-30 | Minor | P3 | Open | **Open** (підтверджено 30.11) |
+| BUG-005 | [`#6`](https://github.com/BodiaBrn/shopline-fb44/issues/6) | Demo (С3, `TC-022`) | S-20, GUI-10 | Normal | P2 | Open | **Closed (not reproducible)** |
+| BUG-006 | [`#7`](https://github.com/BodiaBrn/shopline-fb44/issues/7) | Demo (С3, `TC-033`) | F-110, GUI-50 | Major | P2 | Open | **Open** (підтверджено 30.11) |
+| BUG-007 | [`#8`](https://github.com/BodiaBrn/shopline-fb44/issues/8) | Demo (С3, поза кейсами) | GUI-10 | Minor | P3 | Open | **Open** *(очікує перевірки на v2)* |
+| BUG-008 | [`#9`](https://github.com/BodiaBrn/shopline-fb44/issues/9) | Demo (С3, поза кейсами) | F-50 | Major | P2 | Open | **Open** *(очікує перевірки на v2)* |
+| BUG-009 | [`#10`](https://github.com/BodiaBrn/shopline-fb44/issues/10) | Demo (С3, `TC-007`) | F-30 | Normal | P2 | Open | **Open** *(потрібен скріншот підтвердження)* |
+| BUG-010 | [`#11`](https://github.com/BodiaBrn/shopline-fb44/issues/11) | Demo (С3, поза кейсами) | F-130, GUI-50 | Normal | P2 | Open | **Open** *(очікує перевірки на v2)* |
+| BUG-MOD-001 | [`#13`](https://github.com/BodiaBrn/shopline-fb44/issues/13) | Модуль v1 (С4, `JU-21`) | BL-50 | Major | P2 | Fixed | **Reopened** |
+| BUG-MOD-002 | [`#14`](https://github.com/BodiaBrn/shopline-fb44/issues/14) | Модуль v1 (С4, `JU-22`) | BL-50 | Major | P2 | Fixed | **Closed (verified)** |
+| BUG-MOD-003 | [`#15`](https://github.com/BodiaBrn/shopline-fb44/issues/15) | Модуль v1 (С4, `JU-34`) | BL-70 | Major | P2 | Fixed | **Reopened** |
+| BUG-MOD-004 | [`#16`](https://github.com/BodiaBrn/shopline-fb44/issues/16) | Модуль v1 (С4, `JU-27`, `JU-35`) | BL-70, BL-80 | Critical | P1 | Fixed | **Closed (verified)** |
+| BUG-MOD-005 | [`#17`](https://github.com/BodiaBrn/shopline-fb44/issues/17) | Модуль v1 (С4, `JU-08`) | BL-10 | Minor | P3 | Fixed | **Closed (verified)** |
+| BUG-MOD-006 | [`#18`](https://github.com/BodiaBrn/shopline-fb44/issues/18) | Модуль v1 (С4, `JU-09`) | BL-20 | Major | P2 | Fixed | **Closed (verified)** |
+| BUG-MOD-007 | [`#19`](https://github.com/BodiaBrn/shopline-fb44/issues/19) | Модуль v1 (С4, `JU-04`) | BL-10 | Minor | P3 | Fixed | **Reopened** |
+| **BUG-MOD-008** | *очікує Issue* | **Регресія v2 (С5, `JU-16`)** | **BL-60** | **Major** | **P2** | — | **New (регресія v2)** |
+| **BUG-011** | *очікує Issue* | **Регресія demo (С5, `TC-009`)** | **F-140, GUI-50** | **Minor** | **P3** | — | **New (регресія demo)** |
+| **BUG-012** | *очікує Issue* | **Регресія demo (С5, `TC-023`)** | **U-20** | **Minor** | **P3** | — | **New (регресія demo)** |
+
+---
+
+### 5.3. Розподіл дефектів за Severity та Priority
+
+*(Перед фінальним зшиванням звіту синхронізувати 1-в-1 із Розділом 8 Тест-аналітика після завершення решти перевірок на demo).*
+
+| Рівень Severity | Усі дефекти (20) | Відкриті після v2 (15) | Рівень Priority | Усі дефекти (20) | Відкриті після v2 (15) |
+|---|---:|---:|---|---:|---:|
+| Blocker | 0 | 0 | P1 | 2 | 1 |
+| Critical | 1 | 0 | P2 | 11 | 8 |
+| Major | 9 | 7 | P3 | 7 | 6 |
+| Normal | 3 | 3 | | | |
+| Minor | 7 | 5 | | | |
+| Trivial | 0 | 0 | | | |
+| **Разом** | **20** | **15** | **Разом** | **20** | **15** |
+
+**Інтерпретація:** єдиний дефект рівня `Critical` (`BUG-MOD-004`, багаторазове використання одноразового промокоду) успішно усунуто у `v2`. Проте серед **15 відкритих дефектів** залишаються **7 дефектів рівня `Major`** (зокрема 3 у модулі бізнес-логіки — 2 `Reopened` та 1 регресійний `BUG-MOD-008`), що блокує випуск продукту без додаткового виправлення.
+
+---
+
+### 5.4. Показовий звіт про регресійний дефект (повний формат)
+
+* **[BUG-MOD-008] Регресія v2: безкоштовна доставка не діє при сумі рівно 1500.00 грн**
+* **Severity / Priority:** `Major` / `P2` · **Статус:** `New` *(очікує створення Issue)*
+* **Linked Test / Requirement:** `DiscountCalculatorTest.shippingFeeCalculation` (`JU-16`, рядок 52; на `v1` — `Passed`, на `v2` — `Failed`) / `BL-60`
+* **Environment:** `shopline-module` 2.0.0 (`v2`), JDK 17, Maven 3.9, JUnit 5.10.2, Surefire 3.2.5; файл `src/main/java/ua/kpi/tzyapz/shopline/DiscountCalculator.java` (рядок 60).
+* **Description:** У коміті версії `v2` розробники разом із виправленням порогу знижки (`#14`) змінили оператор порівняння в методі `DiscountCalculator.shippingFee` із `>=` на `>`. Згідно з вимогою `BL-60`, доставка має бути безкоштовною при сумі замовлення після знижок **не менше 1500.00 грн включно**. На граничному значенні `1500.00 грн` покупець помилково отримує нарахування `120.00 грн` за доставку.
+* **Preconditions:** Репозиторій `shopline-fb44` із підключеним модулем `shopline-module` `v2` (`2.0.0`); встановлено JDK 17 та Maven 3.9+.
+* **Steps to reproduce:**
+  1. Відкрити термінал у корені репозиторію проєкту.
+  2. Виконати команду `mvn -q -B test -Dtest=DiscountCalculatorTest#shippingFeeCalculation` (еквівалентний виклик у коді: `new DiscountCalculator().shippingFee(new BigDecimal("1500.00"))`).
+  3. Відкрити звіт `docs/sprint5/surefire-v2/ua.kpi.tzyapz.shopline.DiscountCalculatorTest.txt`.
+* **Actual result:** Тест падає з помилкою `AssertionFailedError: Від 1500 грн доставка безкоштовна ==> expected: <0.00> but was: <120.00>`.
+* **Expected result:** Метод `shippingFee(1500.00)` повертає `0.00` згідно з правилом `BL-60`; тест завершується зі статусом `Passed` (як у базовому прогоні `surefire-v1/`).
+* **Attachments:** [`docs/sprint5/surefire-v2/ua.kpi.tzyapz.shopline.DiscountCalculatorTest.txt`](./surefire-v2/ua.kpi.tzyapz.shopline.DiscountCalculatorTest.txt), [`docs/sprint5/defects-regression.md`](./defects-regression.md).
