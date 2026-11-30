@@ -43,7 +43,7 @@
 #### Attachments
 `surefire-v2/ua.kpi.tzyapz.shopline.DiscountCalculatorTest.txt`, `surefire-v1/ua.kpi.tzyapz.shopline.DiscountCalculatorTest.txt`
  
-**Статус:** New · **Issue:** створити в GitHub (текст вище), номер вписати: `#__`
+**Статус:** New · **Issue:** [#21](https://github.com/BodiaBrn/shopline-fb44/issues/21) (створено 01.12.2026)
  
 ---
  
@@ -60,9 +60,9 @@
 | BUG-MOD-005 | #17 | BL-10 | Minor | `addQuantityAbove99ThrowsException`: Failed → Passed | Fixed | **Verified → Closed** | `MAX_QTY` = 99 |
 | BUG-MOD-006 | #18 | BL-20 | Major | `addSameSkuTwiceIncreasesQuantityOfExistingLine`: Failed → Passed | Fixed | **Verified → Closed** | кількості підсумовуються, ліміт 99 на суму |
 | BUG-MOD-007 | #19 | BL-10 | Minor | `addItemWithBlankOrNullNameThrowsException`: Failed → **Failed** | Fixed | **Reopened** | перевірки `name` у `Cart.addItem` немає; виняток не кидається |
-| **BUG-MOD-008** | `#__` | BL-60 | Major | `shippingFeeCalculation`: **Passed → Failed** | — | **New** (регресія) | див. розділ 1 |
+| **BUG-MOD-008** | [#21](https://github.com/BodiaBrn/shopline-fb44/issues/21) | BL-60 | Major | `shippingFeeCalculation`: **Passed → Failed** | — | **New** (регресія) | див. розділ 1 |
  
-**Підсумок:** Closed — 4 (#14, #16, #17, #18); Reopened — 3 (#13, #15, #19); New (регресійний) — 1 (BUG-MOD-008). Відкритих після регресії: Reopened 3 + New 1 = **4**; було відкритих на v1: 7.
+**Підсумок:** Closed — 4 (#14, #16, #17, #18); Reopened — 3 (#13, #15, #19); New (регресійний) — 1 ([BUG-MOD-008 (#21)](https://github.com/BodiaBrn/shopline-fb44/issues/21)). Відкритих після регресії: Reopened 3 + New 1 = **4**; було відкритих на v1: 7.
  
 > Пастка з підсумків Surefire: падінь було 8 (v1) і стало 4 (v2). Але список зміни такий: 5 прогонів Failed → Passed, 3 прогони Failed → Failed, 1 прогін Passed → Failed. Тому 4 падіння v2 — це 3 невиправлені дефекти + 1 новий, а не «половина проблем зникла».
  
