@@ -98,10 +98,10 @@
 | BUG-004 | #5 | TC-027 | GUI-30 | _заповнити_ | | |
 | BUG-005 | #6 | TC-022 | S-20 | _заповнити_ | | |
 | BUG-006 | #7 | TC-033 | F-110 | _заповнити_ | | |
-| BUG-007 | #8 | — | GUI-10 | _заповнити_ | | |
-| BUG-008 | #9 | — | F-50 | _заповнити_ | | |
+| BUG-007 | [#8](https://github.com/BodiaBrn/shopline-fb44/issues/8) | TC-035 (супутньо) | GUI-50, F-50 | Failed: у локалі EL категорії й підкатегорії залишаються англійською; заголовки перекладено. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/8#issuecomment-7295428603) | Open | 01.12.2026 |
+| BUG-008 | [#9](https://github.com/BodiaBrn/shopline-fb44/issues/9) | TC-011 | F-50, GUI-10 | Passed: у Power Tools відображаються ForgeFlex Tools та MightyCraft Hardware, UUID і + Val відсутні. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/9#issuecomment-7295429208) | Closed (not reproducible) | 01.12.2026 |
 | BUG-009 | #10 | TC-007 | F-30 | _заповнити_ | | |
-| BUG-010 | #11 | — | F-130 | _заповнити_ | | |
+| BUG-010 | [#11](https://github.com/BodiaBrn/shopline-fb44/issues/11) | TC-005 (супутньо) | F-130, GUI-50 | Failed: Change Password активна при порожніх полях; відсутня локальна підказка required. Появу плашки підтверджено виконавцем, точний текст на скріншоті не зафіксовано. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/11#issuecomment-7295429785) | Open | 01.12.2026 |
  
 Кроки відтворення беруться з відповідного Issue. Результат кожного кейсу заноситься в `regression-log.xlsx` (колонки F–H).
  
