@@ -28,7 +28,7 @@ public class DiscountCalculator {
         if (subtotal.compareTo(TIER_15) >= 0) {
             return 15;
         }
-        if (subtotal.compareTo(TIER_10) > 0) {
+        if (subtotal.compareTo(TIER_10) >= 0) {
             return 10;
         }
         if (subtotal.compareTo(TIER_5) >= 0) {
@@ -57,7 +57,7 @@ public class DiscountCalculator {
      */
     public BigDecimal shippingFee(BigDecimal subtotalAfterDiscount) {
         requireNonNegative(subtotalAfterDiscount);
-        if (subtotalAfterDiscount.compareTo(FREE_SHIPPING_FROM) >= 0) {
+        if (subtotalAfterDiscount.compareTo(FREE_SHIPPING_FROM) > 0) {
             return BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
         }
         return SHIPPING_FEE;

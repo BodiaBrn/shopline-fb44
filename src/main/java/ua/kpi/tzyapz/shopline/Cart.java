@@ -18,7 +18,7 @@ public class Cart {
     /** Мінімальна кількість одиниць в одному рядку кошика. */
     public static final int MIN_QTY = 1;
     /** Максимальна кількість одиниць в одному рядку кошика. */
-    public static final int MAX_QTY = 100;
+    public static final int MAX_QTY = 99;
 
     /** Рядок кошика: артикул, назва, ціна за одиницю (грн), кількість. */
     public record CartItem(String sku, String name, BigDecimal unitPrice, int qty) {
@@ -46,7 +46,12 @@ public class Cart {
         }
         requireQty(qty);
         BigDecimal price = unitPrice.setScale(2, RoundingMode.HALF_UP);
-        items.put(sku, new CartItem(sku, name, price, qty));
+        CartItem existing = items.get(sku);
+        int totalQty = existing == null ? qty : existing.qty() + qty;
+        if (totalQty > MAX_QTY) {
+            throw new IllegalArgumentException("Сумарна кількість у рядку не може перевищувати " + MAX_QTY);
+        }
+        items.put(sku, new CartItem(sku, name, price, totalQty));
     }
 
     /**

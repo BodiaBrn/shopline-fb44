@@ -48,6 +48,9 @@ public class PromoCodeValidator {
         if (promo.expiresOn() == null || !today.isBefore(promo.expiresOn())) {
             return ValidationResult.fail("Термін дії промокоду минув");
         }
+        if (promo.singleUse() && promo.used()) {
+            return ValidationResult.fail("Одноразовий промокод уже використано");
+        }
         if (promo.value() == null) {
             return ValidationResult.fail("Не вказано значення знижки");
         }
