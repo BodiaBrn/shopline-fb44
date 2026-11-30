@@ -14,7 +14,7 @@
 | `CartTest.addItemWithBlankOrNullNameThrowsException` | BL-10 | Failed | Failed | не виправлено | BUG-MOD-007 (#19) → **Reopened** |
 | `DiscountCalculatorTest.volumeDiscountRoundsHalfUp` | BL-50 | Failed | Failed | не виправлено | BUG-MOD-001 (#13) → **Reopened** |
 | `PromoCodeValidatorTest.promoCodeValidOnExpirationDay` | BL-70 | Failed | Failed | не виправлено | BUG-MOD-003 (#15) → **Reopened** |
-| **`DiscountCalculatorTest.shippingFeeCalculation`** | BL-60 | **Passed** | **Failed** | **регресія** | **BUG-MOD-008 (новий)** |
+| **`DiscountCalculatorTest.shippingFeeCalculation`** | BL-60 | **Passed** | **Failed** | **регресія** | **[BUG-MOD-008 (#21)](https://github.com/BodiaBrn/shopline-fb44/issues/21) (новий)** |
  
 Інші 28 прогонів: Passed → Passed (стабільно).
  
@@ -26,7 +26,7 @@ Passed v2 = Passed v1 + виправлено − регресія = 29 + 5 − 1
 |---|---|---|
 | `Cart.java` | `MAX_QTY` 100 → 99; `addItem` підсумовує кількість існуючого `sku` | #17, #18 виправлено |
 | `DiscountCalculator.java` | `volumeDiscount`: оператор `>` → `>=` для порогу 5000 | #14 виправлено |
-| `DiscountCalculator.java` | **`shippingFee`: оператор `>=` → `>`** для порогу 1500 | **регресія BUG-MOD-008** |
+| `DiscountCalculator.java` | **`shippingFee`: оператор `>=` → `>`** для порогу 1500 | **регресія [BUG-MOD-008 (#21)](https://github.com/BodiaBrn/shopline-fb44/issues/21)** |
 | `PromoCodeValidator.java` | додано перевірку `singleUse && used` | #16 виправлено |
 | (не змінено) | `RoundingMode.DOWN` у `volumeDiscount`; `!today.isBefore(expiresOn)`; перевірка `name` | #13, #15, #19 лишаються |
  

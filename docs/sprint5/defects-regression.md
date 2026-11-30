@@ -43,7 +43,7 @@
 #### Attachments
 `surefire-v2/ua.kpi.tzyapz.shopline.DiscountCalculatorTest.txt`, `surefire-v1/ua.kpi.tzyapz.shopline.DiscountCalculatorTest.txt`
  
-**Статус:** New · **Issue:** створити в GitHub (текст вище), номер вписати: `#__`
+**Статус:** New · **Issue:** [#21](https://github.com/BodiaBrn/shopline-fb44/issues/21) (створено 01.12.2026)
  
 ---
  
@@ -60,9 +60,9 @@
 | BUG-MOD-005 | #17 | BL-10 | Minor | `addQuantityAbove99ThrowsException`: Failed → Passed | Fixed | **Verified → Closed** | `MAX_QTY` = 99 |
 | BUG-MOD-006 | #18 | BL-20 | Major | `addSameSkuTwiceIncreasesQuantityOfExistingLine`: Failed → Passed | Fixed | **Verified → Closed** | кількості підсумовуються, ліміт 99 на суму |
 | BUG-MOD-007 | #19 | BL-10 | Minor | `addItemWithBlankOrNullNameThrowsException`: Failed → **Failed** | Fixed | **Reopened** | перевірки `name` у `Cart.addItem` немає; виняток не кидається |
-| **BUG-MOD-008** | `#__` | BL-60 | Major | `shippingFeeCalculation`: **Passed → Failed** | — | **New** (регресія) | див. розділ 1 |
+| **BUG-MOD-008** | [#21](https://github.com/BodiaBrn/shopline-fb44/issues/21) | BL-60 | Major | `shippingFeeCalculation`: **Passed → Failed** | — | **New** (регресія) | див. розділ 1 |
  
-**Підсумок:** Closed — 4 (#14, #16, #17, #18); Reopened — 3 (#13, #15, #19); New (регресійний) — 1 (BUG-MOD-008). Відкритих після регресії: Reopened 3 + New 1 = **4**; було відкритих на v1: 7.
+**Підсумок:** Closed — 4 (#14, #16, #17, #18); Reopened — 3 (#13, #15, #19); New (регресійний) — 1 ([BUG-MOD-008 (#21)](https://github.com/BodiaBrn/shopline-fb44/issues/21)). Відкритих після регресії: Reopened 3 + New 1 = **4**; було відкритих на v1: 7.
  
 > Пастка з підсумків Surefire: падінь було 8 (v1) і стало 4 (v2). Але список зміни такий: 5 прогонів Failed → Passed, 3 прогони Failed → Failed, 1 прогін Passed → Failed. Тому 4 падіння v2 — це 3 невиправлені дефекти + 1 новий, а не «половина проблем зникла».
  
@@ -98,10 +98,10 @@
 | BUG-004 | #5 | TC-027 | GUI-30 | _заповнити_ | | |
 | BUG-005 | #6 | TC-022 | S-20 | _заповнити_ | | |
 | BUG-006 | #7 | TC-033 | F-110 | _заповнити_ | | |
-| BUG-007 | #8 | — | GUI-10 | _заповнити_ | | |
-| BUG-008 | #9 | — | F-50 | _заповнити_ | | |
+| BUG-007 | [#8](https://github.com/BodiaBrn/shopline-fb44/issues/8) | TC-035 (супутньо) | GUI-50, F-50 | Failed: у локалі EL категорії й підкатегорії залишаються англійською; заголовки перекладено. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/8#issuecomment-7295428603) | Open | 01.12.2026 |
+| BUG-008 | [#9](https://github.com/BodiaBrn/shopline-fb44/issues/9) | TC-011 | F-50, GUI-10 | Passed: у Power Tools відображаються ForgeFlex Tools та MightyCraft Hardware, UUID і + Val відсутні. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/9#issuecomment-7295429208) | Closed (not reproducible) | 01.12.2026 |
 | BUG-009 | #10 | TC-007 | F-30 | _заповнити_ | | |
-| BUG-010 | #11 | — | F-130 | _заповнити_ | | |
+| BUG-010 | [#11](https://github.com/BodiaBrn/shopline-fb44/issues/11) | TC-005 (супутньо) | F-130, GUI-50 | Failed: Change Password активна при порожніх полях; відсутня локальна підказка required. Появу плашки підтверджено виконавцем, точний текст на скріншоті не зафіксовано. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/11#issuecomment-7295429785) | Open | 01.12.2026 |
  
 Кроки відтворення беруться з відповідного Issue. Результат кожного кейсу заноситься в `regression-log.xlsx` (колонки F–H).
  
