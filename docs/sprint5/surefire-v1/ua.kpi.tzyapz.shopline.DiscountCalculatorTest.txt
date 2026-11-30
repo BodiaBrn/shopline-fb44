@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.shopline.DiscountCalculatorTest
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.034 s <<< FAILURE! -- in ua.kpi.tzyapz.shopline.DiscountCalculatorTest
+ua.kpi.tzyapz.shopline.DiscountCalculatorTest.volumeDiscountTenPercentExactBoundary -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Для суми рівно 5000.00 грн знижка має становити 10% ==> expected: <10> but was: <5>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at ua.kpi.tzyapz.shopline.DiscountCalculatorTest.volumeDiscountTenPercentExactBoundary(DiscountCalculatorTest.java:118)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+ua.kpi.tzyapz.shopline.DiscountCalculatorTest.volumeDiscountRoundsHalfUp -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Сума знижки повинна округлюватися до 116.67 грн ==> expected: <116.67> but was: <116.66>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at ua.kpi.tzyapz.shopline.DiscountCalculatorTest.volumeDiscountRoundsHalfUp(DiscountCalculatorTest.java:45)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
