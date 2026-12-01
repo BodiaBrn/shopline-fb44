@@ -76,10 +76,12 @@
 | BUG-MOD-007 (порожня назва товару) | #19 | Minor | **Reopened** |
  
 Підстави для кожної зміни статусу — [`defects-regression.md`](./defects-regression.md). Найнебезпечніший з виправлених (Critical #16) закрито; з відкритих два Major стосуються грошей (округлення знижки, межа дії промокоду).
-Повторна перевірка відкритих дефектів demo (#2–#11): **[ЗАПОВНИТИ: скільки підтверджено, скільки Closed (not reproducible)]**.
+Повторна перевірка відкритих дефектів demo (#2–#11): **8 Open**, **2 Closed (not reproducible)** (#6 за TC-022 та #9); докази й обмеження — у [розділі 3 defects-regression.md](./defects-regression.md).
  
 ### 7.4. Регресійний дефект v2
 **[BUG-MOD-008 (#21)](https://github.com/BodiaBrn/shopline-fb44/issues/21)** (Major, P2, BL-60): тест `DiscountCalculatorTest.shippingFeeCalculation` проходив на v1 і падає на v2 — для суми 1500.00 грн доставка 120.00 замість 0.00 (`expected: <0.00> but was: <120.00>`). Причина: у `shippingFee` оператор `>=` замінено на `>` (`DiscountCalculator.java:60`). Повний звіт — [`defects-regression.md`](./defects-regression.md). **Інтерпретація:** виправлення #14 торкнулося сусіднього методу і зламало робочу вимогу; без регресійного набору це лишилося б непоміченим.
+ 
+**Нові дефекти demo (Passed → Failed за журналом):** BUG-011 [#23](https://github.com/BodiaBrn/shopline-fb44/issues/23) (TC-009, GUI-50), BUG-012 [#24](https://github.com/BodiaBrn/shopline-fb44/issues/24) (TC-023, GUI-50), BUG-013 [#25](https://github.com/BodiaBrn/shopline-fb44/issues/25) (TC-012, GUI-20). BUG-014 [#26](https://github.com/BodiaBrn/shopline-fb44/issues/26) закрито як invalid: актуальний /account перенаправляє на логін за підтвердженням виконавця; TC-019 — Passed (потрібна синхронізація журналу). Разом із модульним #21 — 4 підтверджені нові дефекти; див. [розділ 4 defects-regression.md](./defects-regression.md).
  
 ### 7.5. Результати ручних кейсів і UI на поточному demo
 **[ЗАПОВНИТИ після прогону]**: passed / failed / blocked за `regression-log.xlsx`, аркуш «Підсумок»; кожен Failed — з посиланням на дефект; кожен Blocked — з причиною. На v1 (27.10.2026) ручні кейси: 37 / 30 passed / 7 failed.

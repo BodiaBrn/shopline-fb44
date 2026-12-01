@@ -5,14 +5,14 @@
 
 ### 5.1. Динаміка дефектів за Спринти 3–5
 
-За весь цикл тестування продукту «ШопЛайн» зареєстровано **20 дефектів**:
+За весь цикл тестування продукту «ШопЛайн» зареєстровано **22 записи трекера**, з яких **21 підтверджений дефект** та 1 відхилений запис (#26):
 * **Спринт 3 (demo-застосунок, `v1`):** **10** дефектів (`BUG-001`–`BUG-010`, Issues `#2`–`#11`), з них 7 виявлено за тест-кейсами і 3 — під час дослідницького тестування.
 * **Спринт 4 (модуль бізнес-логіки `shopline-module`, `v1`):** **7** дефектів (`BUG-MOD-001`–`BUG-MOD-007`, Issues `#13`–`#19`).
-* **Спринт 5 (регресійні дефекти на версії `v2`):** **3** нові дефекти — **1** у модулі бізнес-логіки ([BUG-MOD-008 (#21)](https://github.com/BodiaBrn/shopline-fb44/issues/21)) та **2** у demo-застосунку (`BUG-011`, `BUG-012`).
+* **Спринт 5 (регресійні дефекти на версії `v2`):** **4** підтверджені нові дефекти — **1** у модулі бізнес-логіки ([BUG-MOD-008 (#21)](https://github.com/BodiaBrn/shopline-fb44/issues/21)) та **3** у demo-застосунку (BUG-011 [#23](https://github.com/BodiaBrn/shopline-fb44/issues/23), BUG-012 [#24](https://github.com/BodiaBrn/shopline-fb44/issues/24), BUG-013 [#25](https://github.com/BodiaBrn/shopline-fb44/issues/25)). BUG-014 [#26](https://github.com/BodiaBrn/shopline-fb44/issues/26) зареєстровано й закрито як invalid: актуальний /account перенаправляє на логін.
 
-**Результат верифікації на версії `v2` (станом на 30.11.2026):**
+**Результат верифікації на версії `v2` (станом на 01.12.2026):**
 * **Модуль бізнес-логіки (`#13`–`#19` + регресія):** із 7 дефектів `v1` виправлення підтверджено для **4** (`Closed (verified)`: `#14`, `#16`, `#17`, `#18`), не підтверджено для **3** (`Reopened`: `#13`, `#15`, `#19`) та виявлено **1** нову регресію ([BUG-MOD-008 (#21)](https://github.com/BodiaBrn/shopline-fb44/issues/21)). Підсумок по модулю: було **7** відкритих дефектів на `v1`, стало **4** відкритих на `v2`.
-* **Demo-застосунок (`#2`–`#11` + регресії):** **1** дефект зник після оновлення постачальником (`BUG-005`, `#6` → `Closed (not reproducible)`), **5** підтверджено як `Open` (`BUG-001`–`BUG-004`, `BUG-006`), **1** потребує скріншота підтвердження після відправки форми (`BUG-009`, `#10`), **3** дослідницькі дефекти (`BUG-007`, `BUG-008`, `BUG-010`) очікують повторної перевірки на `v2`, та виявлено **2** нові регресії (`BUG-011`, `BUG-012`).
+* **Demo-застосунок (`#2`–`#11` + регресії):** **2** старі дефекти закрито як `Closed (not reproducible)` (BUG-005 #6 за TC-022, BUG-008 #9); **8** старих підтверджено як `Open` (#2–#5, #7, #8, #10, #11). Зареєстровано 4 нові записи: **3** підтверджені дефекти (#23–#25) і 1 відхилений (#26): актуальний /account перенаправляє на логін. Відкритих demo — **11**.
 
 ---
 
@@ -26,10 +26,10 @@
 | BUG-004 | [`#5`](https://github.com/BodiaBrn/shopline-fb44/issues/5) | Demo (С3, `TC-027`) | GUI-30 | Minor | P3 | Open | **Open** (підтверджено 30.11) |
 | BUG-005 | [`#6`](https://github.com/BodiaBrn/shopline-fb44/issues/6) | Demo (С3, `TC-022`) | S-20, GUI-10 | Normal | P2 | Open | **Closed (not reproducible)** |
 | BUG-006 | [`#7`](https://github.com/BodiaBrn/shopline-fb44/issues/7) | Demo (С3, `TC-033`) | F-110, GUI-50 | Major | P2 | Open | **Open** (підтверджено 30.11) |
-| BUG-007 | [`#8`](https://github.com/BodiaBrn/shopline-fb44/issues/8) | Demo (С3, поза кейсами) | GUI-10 | Minor | P3 | Open | **Open** *(очікує перевірки на v2)* |
-| BUG-008 | [`#9`](https://github.com/BodiaBrn/shopline-fb44/issues/9) | Demo (С3, поза кейсами) | F-50 | Major | P2 | Open | **Open** *(очікує перевірки на v2)* |
-| BUG-009 | [`#10`](https://github.com/BodiaBrn/shopline-fb44/issues/10) | Demo (С3, `TC-007`) | F-30 | Normal | P2 | Open | **Open** *(потрібен скріншот підтвердження)* |
-| BUG-010 | [`#11`](https://github.com/BodiaBrn/shopline-fb44/issues/11) | Demo (С3, поза кейсами) | F-130, GUI-50 | Normal | P2 | Open | **Open** *(очікує перевірки на v2)* |
+| BUG-007 | [`#8`](https://github.com/BodiaBrn/shopline-fb44/issues/8) | Demo (С3, поза кейсами) | GUI-50, F-50 | Minor | P3 | Open | **Open** (підтверджено 01.12) |
+| BUG-008 | [`#9`](https://github.com/BodiaBrn/shopline-fb44/issues/9) | Demo (С3, TC-011) | F-50, GUI-10 | Major | P2 | Open | **Closed (not reproducible)** (01.12) |
+| BUG-009 | [`#10`](https://github.com/BodiaBrn/shopline-fb44/issues/10) | Demo (С3, `TC-007`) | F-30 | Normal | P2 | Open | **Open** (скріншот 01.12) |
+| BUG-010 | [`#11`](https://github.com/BodiaBrn/shopline-fb44/issues/11) | Demo (С3, поза кейсами) | F-130, GUI-50 | Normal | P2 | Open | **Open** (підтверджено 01.12) |
 | BUG-MOD-001 | [`#13`](https://github.com/BodiaBrn/shopline-fb44/issues/13) | Модуль v1 (С4, `JU-21`) | BL-50 | Major | P2 | Fixed | **Reopened** |
 | BUG-MOD-002 | [`#14`](https://github.com/BodiaBrn/shopline-fb44/issues/14) | Модуль v1 (С4, `JU-22`) | BL-50 | Major | P2 | Fixed | **Closed (verified)** |
 | BUG-MOD-003 | [`#15`](https://github.com/BodiaBrn/shopline-fb44/issues/15) | Модуль v1 (С4, `JU-34`) | BL-70 | Major | P2 | Fixed | **Reopened** |
@@ -38,26 +38,28 @@
 | BUG-MOD-006 | [`#18`](https://github.com/BodiaBrn/shopline-fb44/issues/18) | Модуль v1 (С4, `JU-09`) | BL-20 | Major | P2 | Fixed | **Closed (verified)** |
 | BUG-MOD-007 | [`#19`](https://github.com/BodiaBrn/shopline-fb44/issues/19) | Модуль v1 (С4, `JU-04`) | BL-10 | Minor | P3 | Fixed | **Reopened** |
 | **BUG-MOD-008** | [#21](https://github.com/BodiaBrn/shopline-fb44/issues/21) | **Регресія v2 (С5, `JU-16`)** | **BL-60** | **Major** | **P2** | — | **New (регресія v2)** |
-| **BUG-011** | *очікує Issue* | **Регресія demo (С5, `TC-009`)** | **F-140, GUI-50** | **Minor** | **P3** | — | **New (регресія demo)** |
-| **BUG-012** | *очікує Issue* | **Регресія demo (С5, `TC-023`)** | **U-20** | **Minor** | **P3** | — | **New (регресія demo)** |
+| **BUG-011** | [#23](https://github.com/BodiaBrn/shopline-fb44/issues/23) | **Регресія demo (С5, TC-009)** | **GUI-50 (пов'язана F-140)** | **Minor** | **P3** | — | **New (Open)** |
+| **BUG-012** | [#24](https://github.com/BodiaBrn/shopline-fb44/issues/24) | **Регресія demo (С5, TC-023)** | **GUI-50 (пов'язана U-20)** | **Minor** | **P3** | — | **New (Open)** |
+| **BUG-013** | [#25](https://github.com/BodiaBrn/shopline-fb44/issues/25) | **Регресія demo (С5, TC-012)** | **GUI-20 (пов'язана F-40)** | **Minor** | **P3** | — | **New (Open)** |
+| **BUG-014** | [#26](https://github.com/BodiaBrn/shopline-fb44/issues/26) | **Регресія demo (С5, TC-019)** | **S-20** | — | — | — | **Closed (invalid / not reproducible)**; виключено зі статистики дефектів |
 
 ---
 
 ### 5.3. Розподіл дефектів за Severity та Priority
 
-*(Перед фінальним зшиванням звіту синхронізувати 1-в-1 із Розділом 8 Тест-аналітика після завершення решти перевірок на demo).*
+*Зведення за 21 підтвердженим дефектом станом на 01.12.2026; відхилений запис #26 не входить до розподілу. Перед фінальним зшиванням синхронізувати з Розділом 8 ТА. Severity/Priority BUG-013 очікує рецензії.*
 
-| Рівень Severity | Усі дефекти (20) | Відкриті після v2 (15) | Рівень Priority | Усі дефекти (20) | Відкриті після v2 (15) |
+| Рівень Severity | Усі дефекти (21) | Відкриті після v2 (15) | Рівень Priority | Усі дефекти (21) | Відкриті після v2 (15) |
 |---|---:|---:|---|---:|---:|
 | Blocker | 0 | 0 | P1 | 2 | 1 |
-| Critical | 1 | 0 | P2 | 11 | 8 |
-| Major | 9 | 7 | P3 | 7 | 6 |
-| Normal | 3 | 3 | | | |
-| Minor | 7 | 5 | | | |
+| Critical | 1 | 0 | P2 | 11 | 7 |
+| Major | 9 | 6 | P3 | 8 | 7 |
+| Normal | 3 | 2 | | | |
+| Minor | 8 | 7 | | | |
 | Trivial | 0 | 0 | | | |
-| **Разом** | **20** | **15** | **Разом** | **20** | **15** |
+| **Разом** | **21** | **15** | **Разом** | **21** | **15** |
 
-**Інтерпретація:** єдиний дефект рівня `Critical` (`BUG-MOD-004`, багаторазове використання одноразового промокоду) успішно усунуто у `v2`. Проте серед **15 відкритих дефектів** залишаються **7 дефектів рівня `Major`** (зокрема 3 у модулі бізнес-логіки — 2 `Reopened` та 1 регресійний [BUG-MOD-008 (#21)](https://github.com/BodiaBrn/shopline-fb44/issues/21)), що блокує випуск продукту без додаткового виправлення.
+**Інтерпретація:** єдиний дефект рівня `Critical` (`BUG-MOD-004`, багаторазове використання одноразового промокоду) успішно усунуто у `v2`. Проте серед **15 відкритих дефектів** залишаються **6 дефектів рівня `Major`** (зокрема 3 у модулі бізнес-логіки — 2 `Reopened` та 1 регресійний [BUG-MOD-008 (#21)](https://github.com/BodiaBrn/shopline-fb44/issues/21)), що блокує випуск продукту без додаткового виправлення.
 
 ---
 
