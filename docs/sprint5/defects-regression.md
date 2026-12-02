@@ -2,7 +2,7 @@
  
 **Команда:** Група B (ФБ-44) · **Інженер з тестування:** Барановський Б. · **Рецензент:** Мулявка Я.
 **Об'єкт:** модуль `shopline-module` v2 (2.0.0) · **Дата верифікації:** 30.11.2026
-**Докази:** [`surefire-v1/`](./surefire-v1/) (прогін 21.11.2026), [`surefire-v2/`](./surefire-v2/) (прогін 30.11.2026), [`regression-log.xlsx`](./regression-log.xlsx)
+**Докази:** [`surefire-v1/`](./surefire-v1/) (прогін 22.11.2026), [`surefire-v2/`](./surefire-v2/) (прогін 30.11.2026), [`regression-log.xlsx`](./regression-log.xlsx)
  
 ---
  
