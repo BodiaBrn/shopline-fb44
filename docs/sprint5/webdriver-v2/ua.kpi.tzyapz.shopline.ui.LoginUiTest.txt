@@ -1,4 +1,16 @@
 -------------------------------------------------------------------------------
 Test set: ua.kpi.tzyapz.shopline.ui.LoginUiTest
 -------------------------------------------------------------------------------
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.821 s -- in ua.kpi.tzyapz.shopline.ui.LoginUiTest
+Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 4.788 s <<< FAILURE! -- in ua.kpi.tzyapz.shopline.ui.LoginUiTest
+ua.kpi.tzyapz.shopline.ui.LoginUiTest.loginWithValidCredentialsSuccess -- Time elapsed: 2.434 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: За F-20 після входу має відкриватися розділ My profile (/account/profile), фактично: https://practicesoftwaretesting.com/account ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at ua.kpi.tzyapz.shopline.ui.LoginUiTest.loginWithValidCredentialsSuccess(LoginUiTest.java:54)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
