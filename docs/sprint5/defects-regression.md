@@ -87,24 +87,24 @@
 ---
  
 ## 3. Повторна перевірка відкритих дефектів demo (Issues #2–#11)
- 
-Правило спринта 5: відкриті дефекти demo, які ніхто не заявляв як виправлені, після повторної перевірки лишаються **Open** з коментарем «підтверджено на v2, <дата>»; якщо demo оновився і дефект зник — Closed (not reproducible) із зазначенням причини.
- 
+
+Правило спринта 5: відкриті дефекти demo, які ніхто не заявляв як виправлені, після повторної перевірки лишаються **Open** з коментарем «підтверджено на v2, <дата>»; якщо demo оновився і дефект зник — Closed (not reproducible) із зазначенням причини. Прив'язку вимог уніфіковано з матрицею простежуваності та розділом 5 звіту (основна вимога та пов'язана).
+
 | Bug ID | Issue | Кейс | Вимога | Результат повторної перевірки | Статус після | Дата |
 |---|---|---|---|---|---|---|
-| BUG-001 | [#2](https://github.com/BodiaBrn/shopline-fb44/issues/2) | TC-004 | F-10, GUI-50 | Failed: повідомлення про мінімум 6 символів замість 8; Register не заблокована. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/2#issuecomment-7295567048) | Open | 30.11.2026 |
+| BUG-001 | [#2](https://github.com/BodiaBrn/shopline-fb44/issues/2) | TC-004 | F-10 (пов'язана GUI-50) | Failed: повідомлення про мінімум 6 символів замість 8; Register не заблокована. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/2#issuecomment-7295567048) | Open | 30.11.2026 |
 | BUG-002 | [#3](https://github.com/BodiaBrn/shopline-fb44/issues/3) | TC-037 | F-140 | Failed: форма вимагає порожній TXT (0 кБ), File should be empty. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/3#issuecomment-7295567581) | Open | 30.11.2026 |
-| BUG-003 | [#4](https://github.com/BodiaBrn/shopline-fb44/issues/4) | TC-005 | F-20, GUI-60 | Failed: після входу My account замість My profile. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/4#issuecomment-7295568161) | Open | 30.11.2026 |
+| BUG-003 | [#4](https://github.com/BodiaBrn/shopline-fb44/issues/4) | TC-005 | F-20 | Failed: після входу My account замість My profile. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/4#issuecomment-7295568161) | Open | 30.11.2026 |
 | BUG-004 | [#5](https://github.com/BodiaBrn/shopline-fb44/issues/5) | TC-027 | GUI-30 | Failed: введення 0 блокується, але підказки Minimum quantity is 1 немає. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/5#issuecomment-7295568690) | Open | 30.11.2026 |
-| BUG-005 | [#6](https://github.com/BodiaBrn/shopline-fb44/issues/6) | TC-022 | S-20, GUI-10 | Passed: після Sign out та Back шапка відображає Sign in; дефект у TC-022 не відтворюється (сценарій після виходу). [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/6#issuecomment-7295569395) | Closed (not reproducible) | 30.11.2026 |
-| BUG-006 | [#7](https://github.com/BodiaBrn/shopline-fb44/issues/7) | TC-033 | F-110, GUI-50 | Failed: Check payment активна при порожніх полях; Unknown error замість локальної валідації. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/7#issuecomment-7295569994) | Open | 30.11.2026 |
-| BUG-007 | [#8](https://github.com/BodiaBrn/shopline-fb44/issues/8) | TC-035 (супутньо) | GUI-50, F-50 | Failed: у локалі EL категорії й підкатегорії залишаються англійською; заголовки перекладено. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/8#issuecomment-7295428603); [скріншот](./screenshots/BUG-007-v2.png) | Open | 01.12.2026 |
-| BUG-008 | [#9](https://github.com/BodiaBrn/shopline-fb44/issues/9) | TC-011 | F-50, GUI-10 | Passed: у Power Tools відображаються ForgeFlex Tools та MightyCraft Hardware, UUID і + Val відсутні. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/9#issuecomment-7295429208); [скріншот](./screenshots/BUG-008-v2.png) | Closed (not reproducible) | 01.12.2026 |
+| BUG-005 | [#6](https://github.com/BodiaBrn/shopline-fb44/issues/6) | TC-022 | S-20 (пов'язана GUI-10) | Passed: після Sign out та Back шапка відображає Sign in; дефект у TC-022 не відтворюється (сценарій після виходу). [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/6#issuecomment-7295569395) | Closed (not reproducible) | 30.11.2026 |
+| BUG-006 | [#7](https://github.com/BodiaBrn/shopline-fb44/issues/7) | TC-033 | F-110 (пов'язана GUI-50) | Failed: Check payment активна при порожніх полях; Unknown error замість локальної валідації. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/7#issuecomment-7295569994) | Open | 30.11.2026 |
+| BUG-007 | [#8](https://github.com/BodiaBrn/shopline-fb44/issues/8) | TC-035 (супутньо) | GUI-10 (пов'язана F-50) | Failed: у локалі EL категорії й підкатегорії залишаються англійською; заголовки перекладено. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/8#issuecomment-7295428603); [скріншот](./screenshots/BUG-007-v2.png) | Open | 01.12.2026 |
+| BUG-008 | [#9](https://github.com/BodiaBrn/shopline-fb44/issues/9) | TC-011 | F-50 (пов'язана GUI-10) | Passed: у Power Tools відображаються ForgeFlex Tools та MightyCraft Hardware, UUID і + Val відсутні. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/9#issuecomment-7295429208); [скріншот](./screenshots/BUG-008-v2.png) | Closed (not reproducible) | 01.12.2026 |
 | BUG-009 | [#10](https://github.com/BodiaBrn/shopline-fb44/issues/10) | TC-007 | F-30 | Failed: зелена плашка із сирим ключем page.forgot-password.confirm після Set New Password; підтверджено скріншотом від 01.12.2026. [Додаткова перевірка](https://github.com/BodiaBrn/shopline-fb44/issues/10#issuecomment-7295640498). [Скріншот](./screenshots/BUG-009-v2.png) додано в репозиторій. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/10#issuecomment-7295570588) | Open | 30.11.2026 |
-| BUG-010 | [#11](https://github.com/BodiaBrn/shopline-fb44/issues/11) | TC-005 (супутньо) | F-130, GUI-50 | Failed: Change Password активна при порожніх полях; відсутня локальна підказка required. Появу плашки підтверджено виконавцем, точний текст на скріншоті не зафіксовано. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/11#issuecomment-7295429785); [скріншот](./screenshots/BUG-010-v2.png) | Open | 01.12.2026 |
- 
+| BUG-010 | [#11](https://github.com/BodiaBrn/shopline-fb44/issues/11) | — (поза кейсами) | F-130 (пов'язана GUI-50) | Failed: Change Password активна при порожніх полях; відсутня локальна підказка required. Появу плашки підтверджено виконавцем, точний текст на скріншоті не зафіксовано. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/11#issuecomment-7295429785); [скріншот](./screenshots/BUG-010-v2.png) | Open | 01.12.2026 |
+
 **Підсумок demo:** 8 підтверджених дефектів залишено Open; 2 дефекти закрито як Closed (not reproducible) — BUG-005 (#6, за TC-022) та BUG-008 (#9). Для BUG-009 (#10) [скріншот після надсилання форми](./screenshots/BUG-009-v2.png) (01.12.2026) збережено в репозиторії. Результати 30.11 взято з журналу регресії та уточнення виконавця щодо TC-007; перевірки 01.12 оформлено за окремими скріншотами.
- 
+
 Кроки відтворення беруться з відповідного Issue. Результат кожного кейсу заноситься в `regression-log.xlsx` (колонки F–H).
 
 ---
