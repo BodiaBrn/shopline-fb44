@@ -36,8 +36,9 @@ class LoginUiTest {
     }
 
     @Test
-    @DisplayName("UI-03 [TC-005]: Успішна авторизація з валідними обліковими даними")
+    @DisplayName("UI-03 [TC-005]: Успішна авторизація відкриває розділ My profile (BUG-003, #4)")
     void loginWithValidCredentialsSuccess() {
+        // Дефект demo: GitHub Issue #4 (BUG-003) — після входу відкривається «My account» (/account) замість «My profile» (F-20)
         // Arrange
         driver.get("https://practicesoftwaretesting.com/auth/login");
 
@@ -47,9 +48,11 @@ class LoginUiTest {
         driver.findElement(By.cssSelector("[data-test='password']")).sendKeys("welcome01");
         driver.findElement(By.cssSelector("[data-test='login-submit']")).click();
 
-        // Assert
-        WebElement pageTitle = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='page-title']")));
-        assertTrue(pageTitle.getText().contains("My account"), "Після успішного входу має відкритися сторінка кабінету");
+        // Assert: дочекатися завершення перенаправлення після входу
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='page-title']")));
+        String currentUrl = driver.getCurrentUrl();
+        assertTrue(currentUrl.contains("/account/profile"),
+            "За F-20 після входу має відкриватися розділ My profile (/account/profile), фактично: " + currentUrl);
     }
 
     @Test

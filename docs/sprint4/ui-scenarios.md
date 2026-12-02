@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|
 | **UI-01** | `SearchUiTest.searchPliersCaseInsensitiveReturnsResults` | `F-60`, `GUI-20` | `TC-016` | Пошук товару без урахування регістру (`'PLIERS'`) повертає відповідні картки | Шандра О. |
 | **UI-02** | `SearchUiTest.searchNonExistingProductReturnsEmptyList` | `F-60`, `F-50` | `TC-017` | Пошук неіснуючого товару повертає порожній список | Шандра О. |
-| **UI-03** | `LoginUiTest.loginWithValidCredentialsSuccess` | `F-20`, `GUI-60` | `TC-005` | Успішна авторизація з валідними обліковими даними | Шандра О. |
+| **UI-03** | `LoginUiTest.loginWithValidCredentialsSuccess` | `F-20`, `GUI-60` | `TC-005` | Успішна авторизація відкриває My profile (BUG-003, #4) | Шандра О. |
 | **UI-04** | `LoginUiTest.loginWithInvalidPasswordShowsError` | `F-20`, `GUI-60` | `TC-006` | Спроба авторизації зареєстрованого користувача з невірним паролем відображає помилку | Шандра О. |
 | **UI-05** | `CartUiTest.addProductToCartUpdatesCartQuantityBadge` | `F-80`, `F-90` | `TC-026` | Додавання товару з детальної сторінки оновлює бейдж кошика | Шандра О. |
 | **UI-06** | `CartUiTest.changeItemQuantityInCartRecalculatesTotal` | `F-100`, `GUI-70` | `TC-031` | Зміна кількості товару в кошику перераховує вартість рядка та підсумок | Шандра О. |
@@ -63,7 +63,7 @@
 * **Очікування (`WebDriverWait`, 15 с):**
   * `ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='email']"))`
   * `ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='page-title']"))`
-* **Перевірка:** Заголовок сторінки `[data-test='page-title']` містить `"My account"`.
+* **Перевірка:** після появи `[data-test='page-title']` поточний URL містить `/account/profile` (розділ My profile). Очікуваний результат уточнено за рішенням КТ у [BUG-003 (#4)](https://github.com/BodiaBrn/shopline-fb44/issues/4); попередня перевірка заголовка My account не підтверджувала F-20.
 
 ---
 
