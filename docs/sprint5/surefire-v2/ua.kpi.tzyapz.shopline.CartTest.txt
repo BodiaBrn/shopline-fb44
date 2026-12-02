@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: ua.kpi.tzyapz.shopline.CartTest
 -------------------------------------------------------------------------------
-Tests run: 14, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.088 s <<< FAILURE! -- in ua.kpi.tzyapz.shopline.CartTest
-ua.kpi.tzyapz.shopline.CartTest.addItemWithBlankOrNullNameThrowsException -- Time elapsed: 0.013 s <<< FAILURE!
+Tests run: 14, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.142 s <<< FAILURE! -- in ua.kpi.tzyapz.shopline.CartTest
+ua.kpi.tzyapz.shopline.CartTest.addItemWithBlankOrNullNameThrowsException -- Time elapsed: 0.010 s <<< FAILURE!
 org.opentest4j.MultipleFailuresError: 
 Перевірка некоректної назви товару (2 failures)
 	org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
