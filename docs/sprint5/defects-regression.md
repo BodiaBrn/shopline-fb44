@@ -49,7 +49,7 @@
  
 ## 2. Верифікація дефектів модуля v1 (Issues #13–#19)
  
-Статус змінено після реального повторного виконання тестів на v2 (`mvn -q -B test`, 30.11.2026), а не за словом розробників. Порівняння — по кожному тесту.
+Статус змінено після реального повторного виконання тестів на v2 (`mvn -q -B test`, 30.11.2026), а не за словом розробників. Порівняння — по кожному тесту. Виконавець прогону — Шандра О. (за [tasks.md](./tasks.md) та [комітом Surefire v2](https://github.com/BodiaBrn/shopline-fb44/commit/78d73642b657294565d58812d1b86dcd2d9a093c)); ІТ Барановський Б. здійснив звірку збережених звітів і оформлення верифікації. Атрибуцію уточнено 02.12.2026.
  
 | Bug ID | Issue | Вимога | Severity | Тест (v1 → v2) | Статус до | Статус після | Підстава |
 |---|---|---|---|---|---|---|---|
@@ -70,19 +70,19 @@
  
 Формат: статус змінює лише власник ролі «Інженер» після перевірки; затверджує Керівник (Мулявка Я.).
  
-**#13 — Reopened.** `Інженер: Барановський Б., 30.11.2026 — повторно, v2 (2.0.0). Кроки: mvn -q -B test -Dtest=DiscountCalculatorTest#volumeDiscountRoundsHalfUp. Фактичний результат: expected <116.67> but was <116.66> (DiscountCalculatorTest.java:45); в DiscountCalculator.volumeDiscount досі RoundingMode.DOWN. Статус: Fixed → Reopened.`
+**#13 — Reopened.** `Прогін: Шандра О., 30.11.2026; звірка й оформлення: Барановський Б., 01.12.2026 — v2 (2.0.0). Кроки: mvn -q -B test -Dtest=DiscountCalculatorTest#volumeDiscountRoundsHalfUp. Фактичний результат: expected <116.67> but was <116.66> (DiscountCalculatorTest.java:45); в DiscountCalculator.volumeDiscount досі RoundingMode.DOWN. Статус: Fixed → Reopened.`
  
-**#14 — Closed (verified).** `Інженер: Барановський Б., 30.11.2026 — повторно, v2. Кроки: mvn -q -B test -Dtest=DiscountCalculatorTest#volumeDiscountTenPercentExactBoundary. Результат: Passed (для 5000.00 грн знижка 10 %). Статус: Fixed → Verified → Closed. Окремо: у v2 виявлено регресію в shippingFee — див. BUG-MOD-008.`
+**#14 — Closed (verified).** `Прогін: Шандра О., 30.11.2026; звірка й оформлення: Барановський Б., 01.12.2026 — v2. Кроки: mvn -q -B test -Dtest=DiscountCalculatorTest#volumeDiscountTenPercentExactBoundary. Результат: Passed (для 5000.00 грн знижка 10 %). Статус: Fixed → Verified → Closed. Окремо: у v2 виявлено регресію в shippingFee — див. BUG-MOD-008.`
  
-**#15 — Reopened.** `Інженер: Барановський Б., 30.11.2026 — повторно, v2. Кроки: mvn -q -B test -Dtest=PromoCodeValidatorTest#promoCodeValidOnExpirationDay. Фактичний результат: expected <true> but was <false> (PromoCodeValidatorTest.java:87) — умова !today.isBefore(expiresOn) без змін. Статус: Fixed → Reopened.`
+**#15 — Reopened.** `Прогін: Шандра О., 30.11.2026; звірка й оформлення: Барановський Б., 01.12.2026 — v2. Кроки: mvn -q -B test -Dtest=PromoCodeValidatorTest#promoCodeValidOnExpirationDay. Фактичний результат: expected <true> but was <false> (PromoCodeValidatorTest.java:87) — умова !today.isBefore(expiresOn) без змін. Статус: Fixed → Reopened.`
  
-**#16 — Closed (verified).** `Інженер: Барановський Б., 30.11.2026 — повторно, v2. Тести applyUsedSingleUsePromoCodeThrowsException і usedSingleUsePromoCodeWithFutureDateReturnsInvalid: Passed обидва. Статус: Fixed → Verified → Closed.`
+**#16 — Closed (verified).** `Прогін: Шандра О., 30.11.2026; звірка й оформлення: Барановський Б., 01.12.2026 — v2. Тести applyUsedSingleUsePromoCodeThrowsException і usedSingleUsePromoCodeWithFutureDateReturnsInvalid: Passed обидва. Статус: Fixed → Verified → Closed.`
  
-**#17 — Closed (verified).** `Інженер: Барановський Б., 30.11.2026 — повторно, v2. Тест addQuantityAbove99ThrowsException: Passed (MAX_QTY = 99). Статус: Fixed → Verified → Closed.`
+**#17 — Closed (verified).** `Прогін: Шандра О., 30.11.2026; звірка й оформлення: Барановський Б., 01.12.2026 — v2. Тест addQuantityAbove99ThrowsException: Passed (MAX_QTY = 99). Статус: Fixed → Verified → Closed.`
  
-**#18 — Closed (verified).** `Інженер: Барановський Б., 30.11.2026 — повторно, v2. Тест addSameSkuTwiceIncreasesQuantityOfExistingLine: Passed (2 + 3 = 5, підсумок 500.00). Статус: Fixed → Verified → Closed.`
+**#18 — Closed (verified).** `Прогін: Шандра О., 30.11.2026; звірка й оформлення: Барановський Б., 01.12.2026 — v2. Тест addSameSkuTwiceIncreasesQuantityOfExistingLine: Passed (2 + 3 = 5, підсумок 500.00). Статус: Fixed → Verified → Closed.`
  
-**#19 — Reopened.** `Інженер: Барановський Б., 30.11.2026 — повторно, v2. Тест addItemWithBlankOrNullNameThrowsException: Failed, виняток IllegalArgumentException не кинуто ні для null, ні для "   " (CartTest.java:179). Cart.addItem не перевіряє name. Статус: Fixed → Reopened.`
+**#19 — Reopened.** `Прогін: Шандра О., 30.11.2026; звірка й оформлення: Барановський Б., 01.12.2026 — v2. Тест addItemWithBlankOrNullNameThrowsException: Failed, виняток IllegalArgumentException не кинуто ні для null, ні для "   " (CartTest.java:179). Cart.addItem не перевіряє name. Статус: Fixed → Reopened.`
  
 ---
  
