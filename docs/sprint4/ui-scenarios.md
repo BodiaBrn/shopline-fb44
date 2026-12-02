@@ -16,7 +16,7 @@
 | **UI-04** | `LoginUiTest.loginWithInvalidPasswordShowsError` | `F-20`, `GUI-60` | `TC-006` | Спроба авторизації зареєстрованого користувача з невірним паролем відображає помилку | Шандра О. |
 | **UI-05** | `CartUiTest.addProductToCartUpdatesCartQuantityBadge` | `F-80`, `F-90` | `TC-026` | Додавання товару з детальної сторінки оновлює бейдж кошика | Шандра О. |
 | **UI-06** | `CartUiTest.changeItemQuantityInCartRecalculatesTotal` | `F-100`, `GUI-70` | `TC-031` | Зміна кількості товару в кошику перераховує вартість рядка та підсумок | Шандра О. |
-| **UI-07** | `CheckoutUiTest.authenticatedCheckoutCompletesSuccessfully` | `F-100`, `F-110`, `F-120` | `TC-032` | Успішне оформлення замовлення авторизованим покупцем | Шандра О. |
+| **UI-07** | `CheckoutUiTest.authenticatedCheckoutCompletesSuccessfully` | `F-100`, `F-110` | `TC-032` | Успішне оформлення замовлення авторизованим покупцем | Шандра О. |
 | **UI-08** | `CheckoutUiTest.contactFormWith49CharMessageShowsValidationError` | `F-140`, `GUI-50`, `GUI-90` | `TC-009` | Повідомлення контактної форми довжиною 49 символів відхиляється валідацією | Шандра О. |
 
 ---
@@ -114,7 +114,7 @@
 ---
 
 ### UI-07 (`CheckoutUiTest.authenticatedCheckoutCompletesSuccessfully`): Успішне оформлення замовлення авторизованим покупцем
-* **Вимога SRS:** `F-100`, `F-110`, `F-120` | **Кейс Спринту 3:** `TC-032`
+* **Вимога SRS:** `F-100`, `F-110` | **Кейс Спринту 3:** `TC-032`
 * **URL:** `https://practicesoftwaretesting.com/auth/login` → `https://practicesoftwaretesting.com`
 * **Кроки:**
   1. **Авторизація (Arrange):** перейти на `https://practicesoftwaretesting.com/auth/login`, ввести `customer@practicesoftwaretesting.com` у `By.cssSelector("[data-test='email']")`, `welcome01` у `By.cssSelector("[data-test='password']")` та натиснути `By.cssSelector("[data-test='login-submit']")`.
