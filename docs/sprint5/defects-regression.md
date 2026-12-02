@@ -1,8 +1,8 @@
 # Регресійні дефекти та верифікація виправлень (Спринт 5)
  
 **Команда:** Група B (ФБ-44) · **Інженер з тестування:** Барановський Б. · **Рецензент:** Мулявка Я.
-**Об'єкт:** модуль `shopline-module` v2 (2.0.0) · **Дата верифікації:** 30.11.2026
-**Докази:** [`surefire-v1/`](./surefire-v1/) (прогін 22.11.2026), [`surefire-v2/`](./surefire-v2/) (прогін 30.11.2026), [`regression-log.xlsx`](./regression-log.xlsx)
+**Об'єкт:** модуль `shopline-module` v2 (2.0.0) · **Первинний прогін:** 30.11.2026 · **Контрольний прогін:** 02.12.2026
+**Докази:** [`surefire-v1/`](./surefire-v1/) (прогін 22.11.2026), [`surefire-v2/`](./surefire-v2/) (02.12.2026, Барановський Б.), [`surefire-v2-original/`](./surefire-v2-original/) (30.11.2026, Шандра О.), [`regression-log.xlsx`](./regression-log.xlsx)
  
 ---
  
@@ -50,6 +50,8 @@
 ## 2. Верифікація дефектів модуля v1 (Issues #13–#19)
  
 Статус змінено після реального повторного виконання тестів на v2 (`mvn -q -B test`, 30.11.2026), а не за словом розробників. Порівняння — по кожному тесту. Виконавець прогону — Шандра О. (за [tasks.md](./tasks.md) та [комітом Surefire v2](https://github.com/BodiaBrn/shopline-fb44/commit/78d73642b657294565d58812d1b86dcd2d9a093c)); ІТ Барановський Б. здійснив звірку збережених звітів і оформлення верифікації. Атрибуцію уточнено 02.12.2026.
+
+Контрольний прогін `mvn clean test` виконав Барановський Б. 02.12.2026; завершення 23:33:29 (UTC+2), 6,323 с, 37 тестів: 33 Passed, 4 Failed, 0 Errors, 0 Skipped. Поіменна звірка всіх 37 результатів з первинним прогоном Шандри О. підтвердила повний збіг. [Нові звіти](./surefire-v2/) та [первинні звіти 30.11.2026](./surefire-v2-original/) збережено окремо ([коміт 56d925c](https://github.com/BodiaBrn/shopline-fb44/commit/56d925c4d64575da98617ad2cd135f6adf239750)). Контрольний прогін виконано після коміту порогів 30.11.2026 о 20:36 (UTC+2); це не змінює історичної хронології першого прогону. Статуси Issues, затверджені за первинною верифікацією, не змінювалися.
  
 | Bug ID | Issue | Вимога | Severity | Тест (v1 → v2) | Статус до | Статус після | Підстава |
 |---|---|---|---|---|---|---|---|
@@ -98,10 +100,12 @@
 | BUG-004 | [#5](https://github.com/BodiaBrn/shopline-fb44/issues/5) | TC-027 | GUI-30 | Failed: введення 0 блокується, але підказки Minimum quantity is 1 немає. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/5#issuecomment-7295568690) | Open | 30.11.2026 |
 | BUG-005 | [#6](https://github.com/BodiaBrn/shopline-fb44/issues/6) | TC-022 | S-20 (пов'язана GUI-10) | Passed: після Sign out та Back шапка відображає Sign in; дефект у TC-022 не відтворюється (сценарій після виходу). [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/6#issuecomment-7295569395) | Closed (not reproducible) | 30.11.2026 |
 | BUG-006 | [#7](https://github.com/BodiaBrn/shopline-fb44/issues/7) | TC-033 | F-110 (пов'язана GUI-50) | Failed: Check payment активна при порожніх полях; Unknown error замість локальної валідації. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/7#issuecomment-7295569994) | Open | 30.11.2026 |
-| BUG-007 | [#8](https://github.com/BodiaBrn/shopline-fb44/issues/8) | TC-035 (супутньо) | GUI-10 (пов'язана F-50) | Failed: у локалі EL категорії й підкатегорії залишаються англійською; заголовки перекладено. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/8#issuecomment-7295428603); [скріншот](./screenshots/BUG-007-v2.png) | Open | 01.12.2026 |
-| BUG-008 | [#9](https://github.com/BodiaBrn/shopline-fb44/issues/9) | TC-011 | F-50 (пов'язана GUI-10) | Passed: у Power Tools відображаються ForgeFlex Tools та MightyCraft Hardware, UUID і + Val відсутні. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/9#issuecomment-7295429208); [скріншот](./screenshots/BUG-008-v2.png) | Closed (not reproducible) | 01.12.2026 |
+| BUG-007 | [#8](https://github.com/BodiaBrn/shopline-fb44/issues/8) | TC-035 | GUI-10 (пов'язана F-50) | Run1 Failed → v2 Passed за кроками кейса; окрема перевірка дефекту Failed: у локалі EL категорії й підкатегорії залишаються англійською; заголовки перекладено. [Уточнення ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/8#issuecomment-7359635204); [скріншот](./screenshots/BUG-007-v2.png) | Open | 01.12.2026 |
+| BUG-008 | [#9](https://github.com/BodiaBrn/shopline-fb44/issues/9) | TC-011 | F-50 (пов'язана GUI-10) | Run1 Failed → v2 Passed: у Power Tools відображаються ForgeFlex Tools та MightyCraft Hardware, UUID і + Val відсутні. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/9#issuecomment-7295429208); [скріншот](./screenshots/BUG-008-v2.png) | Closed (not reproducible) | 01.12.2026 |
 | BUG-009 | [#10](https://github.com/BodiaBrn/shopline-fb44/issues/10) | TC-007 | F-30 | Failed: зелена плашка із сирим ключем page.forgot-password.confirm після Set New Password; підтверджено скріншотом від 01.12.2026. [Додаткова перевірка](https://github.com/BodiaBrn/shopline-fb44/issues/10#issuecomment-7295640498). [Скріншот](./screenshots/BUG-009-v2.png) додано в репозиторій. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/10#issuecomment-7295570588) | Open | 30.11.2026 |
-| BUG-010 | [#11](https://github.com/BodiaBrn/shopline-fb44/issues/11) | — (поза кейсами) | F-130 (пов'язана GUI-50) | Failed: Change Password активна при порожніх полях; відсутня локальна підказка required. Появу плашки підтверджено виконавцем, точний текст на скріншоті не зафіксовано. [Коментар ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/11#issuecomment-7295429785); [скріншот](./screenshots/BUG-010-v2.png) | Open | 01.12.2026 |
+| BUG-010 | [#11](https://github.com/BodiaBrn/shopline-fb44/issues/11) | TC-021 | F-130 (пов'язана GUI-50) | Run1 Failed → v2 Passed за кроками кейса; окрема перевірка дефекту Failed: Change Password активна при порожніх полях; відсутня локальна підказка required. Появу плашки підтверджено виконавцем, точний текст на скріншоті не зафіксовано. [Уточнення ІТ](https://github.com/BodiaBrn/shopline-fb44/issues/11#issuecomment-7359635989); [скріншот](./screenshots/BUG-010-v2.png) | Open | 01.12.2026 |
+
+Прив'язки TC-011, TC-021 і TC-035 актуалізовано за Run1 спринта 3. На v2 кроки всіх трьох кейсів проходять, але BUG-007 і BUG-010 відтворюються в окремих перевірках поза кроками кейсів, тому #8 і #11 залишаються Open; їхні статуси не змінювалися. #9 — Closed (not reproducible).
 
 **Підсумок demo:** 8 підтверджених дефектів залишено Open; 2 дефекти закрито як Closed (not reproducible) — BUG-005 (#6, за TC-022) та BUG-008 (#9). Для BUG-009 (#10) [скріншот після надсилання форми](./screenshots/BUG-009-v2.png) (01.12.2026) збережено в репозиторії. Результати 30.11 взято з журналу регресії та уточнення виконавця щодо TC-007; перевірки 01.12 оформлено за окремими скріншотами.
 
